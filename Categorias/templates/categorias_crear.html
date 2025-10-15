@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear nueva categoria</title>
+</head>
+<body>
+    <h2>Nueva categoria:</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+            <button type="submit" class="btn btn-success"> Guardar</button>
+           
+    </form>
+    <div>
+    <a class="btn btn-primary" href="/categorias">salir </a>
+    </div>
+  
+</body>
+</html>
+
+{% endblock %}

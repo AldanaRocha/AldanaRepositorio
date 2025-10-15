@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias</title>
+</head>
+<body>
+    <h1>Mis categorias:</h1>
+ 
+    <div>
+      <a href="crear/" class="btn btn-success"> Nueva categoria</a>
+
+      <a href="/libros" class="btn btn-success"> Salir </a>
+
+    </div>
+ <div class="container mt-4">
+  <div class="row row-cols-md-5 row-cols-md-5 g-3">
+
+    {% for cat in object_list %}
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ cat.nombre }}</h5>
+          <p class="card-text">{{ cat.descripcion }}</p>
+        </div>
+      </div>
+       <a href="{% url 'editar' cat.id %}" class="btn  btn-success"> Editar</a>
+       
+       <form method="POST" action= "{% url 'eliminar' cat.id %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary" onclick="return confirm('Seguro que desea eliminar la categoria {{cat.nombre}}?')">Eliminar</button>
+       </form>
+    
+    </div>
+    {% endfor %}
+  </div>
+</div>
+   
+
+</body>
+</html>
+
+{% endblock %}

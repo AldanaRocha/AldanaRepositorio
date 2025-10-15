@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo libro</title>
+</head>
+<body>
+<h1>Registar nuevo libro:</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+         {{ form.as_p}}
+
+         <button type="submit" class="btn btn-success"> Guardar</button>
+    </form>
+
+<a href="/libros" class="btn btn-sucsess"> Salir</a>
+
+</body>
+</html>
+{% endblock %}

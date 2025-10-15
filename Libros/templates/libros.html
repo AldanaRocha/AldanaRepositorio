@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libros</title>
+</head>
+<body>
+   
+   <div>
+    <a href="nuevo/" class="btn btn-primary">Nuevo libro</a>
+   </div>
+
+                
+ <div class="container mt-4">
+
+    <div class="row row-cols-md-5 row-cols-md-5 g-3">
+
+         {% for lib in object_list %}
+            <div class="col">
+               
+                <div class="card">
+                    {% if lib.portada %}
+                        <img src="{{ lib.portada.url }}" alt="Portada" width="80" class="card-img-top">
+                    {% else %}
+                        <div class="no-image"></div>
+                    {% endif %}
+                       <div class="body">
+                           <h5><strong>{{ lib.titulo }}</strong> </h5>
+                         <h6>Autor: {{ lib.autor }}</h6>
+                         <h6>Categoria : {{ lib.categoria }}</h6>
+                         <h6>Stock: {{ lib.stock }}</h6>
+                         {% if lib.stock == 0 %}    <p>NO DISPONIBLE</p>
+                         {% else %}     <p>DISPONIBLE</p>  {% endif %}
+
+                        </div>
+                </div>
+                <a href="{% url 'libroeditar' lib.id %}" class="btn  btn-success"> Editar</a>
+
+                <form method="POST" action= "{% url 'libroeliminar' lib.id %}" style="display: inline;"> {% csrf_token %}
+                   <button type="submit" class="btn btn-primary" onclick="return confirm('Seguro que desea eliminar {{lib.titulo}}?')">Eliminar</button>
+                  </form>
+                
+
+
+            </div>
+
+             {% endfor %}
+
+    </div>
+</div>
+
+</body>
+
+ {% endblock %}
+
+
+</html>
+
+
+

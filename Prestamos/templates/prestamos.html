@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestamos</title>
+</head>
+<body>
+    <h2>Todos los prestamos:</h2>
+<a href="{% url 'Prestamonuevo' %}" class="btn btn-success"> <i class="fas fa-edit"></i> Nuevo</a>
+    <a href="/libros" class="btn btn-success"> Salir </a>
+
+
+<div class="container mt-4">
+    <div class="row row-cols-md-5 row-cols-md-5 g-3">
+          
+        {% for p in object_list %}
+        <div class="col">
+          <div class="card">
+               <h5>{{ p.libro }}</h5>
+               <p>{{ p.usuario }}</p>
+                <p>{{ p.fecha_prestamo }}</p>
+            
+                <form method="post" action="{% url 'Prestamoeliminar' p.pk %}" style="display: inline;">
+                        {% csrf_token %}
+                    <button type="submit" class="btn btn-primary btn-sm" 
+                        onclick="return confirm('¿Eliminar el prestamo de {{ p.usuario }}?')">
+                    Eliminar</button>
+                </form>
+                <div>
+                    <a href="{% url 'Prestamoeditar' p.id %}" class="btn btn-warning btn-sm">
+                    <i class="fas fa-edit"></i> Editar
+                   </a>
+                </div>
+          </div>
+
+        </div>
+      {% endfor %}
+
+    </div>
+</div>
+
+</body>
+
+{% endblock %}
+</html>

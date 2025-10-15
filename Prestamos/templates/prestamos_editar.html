@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edición</title>
+</head>
+<body>
+    <strong><h2>Editar Prestamo:</h2></strong>
+
+   <form method="POST">
+
+   {% csrf_token %}
+   {{ form.as_p }}
+    <button class="btn btn-primary" type="submit"> GUARDAR</button>
+
+   </form>
+
+   <a href="/Prestamos" class="btn btn-success"> SALIR </a>
+</body>
+</html>
+{% endblock %}
