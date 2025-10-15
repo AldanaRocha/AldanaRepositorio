@@ -24,3 +24,4 @@ python manage.py runserver
 ## PANTALLA PRINCIPAL
 
 <img width="1365" height="337" alt="image" src="https://argylepubliclibrary.com/wp-content/uploads/ChildrensShelf-scaled.jpg" />
+# USER : admin    PASSWORD: admin
